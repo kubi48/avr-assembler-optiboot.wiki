@@ -1,7 +1,7 @@
 # Adapter board for suppression of local echoes when the serial interface is operated on one pin. 
 
 Here we see two suggestions for suppressing echoes from TXD to RXD with the bootloader One-Pin operation.
-You can configure this optiboot version to use only one Pin for transmitting data (TX) and receiving data (RX).
+You can configure this optiboot version to use only one Pin for transmitting data (Tx) and receiving data (Rx).
 Of course this special mode is only possible with the software UART mode without use of a build-in serial interface.
 You can choose this special mode by selecting the same Pin with the UART_TX and UART_RX parameter at a make call.
 Usually the program avrdude is used to load the user program data to the AVR target.
@@ -21,4 +21,20 @@ The second figure shows a alternative circuit for a interface module.
 
 ![](https://raw.githubusercontent.com/kubi48/avr-assembler-optiboot/main/Documentation/FIG/OneWire2_min.svg)
 
+# External test of the circuit
+
 I believe, that it is easy to build a interface module at a breadboard with any of both circuits.
+But I would recommend you test the circuit before using it. 
+You can test your circuit by connecting the 5V power and a square wave signal generator to TXD.
+One possibility is to use the serial interface of your PC as signal generator.
+Simply send the U character in a loop to your serial interface to get a signal near to square wave. 
+A USB-serial converter can also provide the 5V supply voltage for the adapter board. 
+You should check, that the RXD signal stay stable at **high** signal level in this condition.
+The best way to check the RXD signal is a oscilloscope, but you can check the RXD signal
+also with a counter. 
+Another way to check the RXD signal is a bright LED and a serial 1k resistor connected to VCC and RXD.
+The LED should stay dark with the square wave signal at TXD.
+You can test the other transfer direction with a square wave test signal at Tx/Rx.
+With this test condition you should get a square wave signal at the RXD pin.
+Please note, that you need a stable high level signal at TXD to build a pull-up resistor, if you use a 
+open collector signal generator at the Tx/Rx pin.
