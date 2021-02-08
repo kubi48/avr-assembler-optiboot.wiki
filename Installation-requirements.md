@@ -1,3 +1,13 @@
+# Requirements
+
+The avr-assembler-optiboot package itself requires about 10 MByte disk space.
+You can save space, if you remove the documentation path, which is not required for operation.
+Also the ee_test directory path can be removed. This path is used for testing the functionality only
+and is currently not well documented.
+The operational path optiboot requires about 2 MByte with its subdirectories.
+But you should know, that you can use the optiboot build process only, if
+you have installed some packages.
+ 
 # Required packages for Linux
 
 Some packages must be installed before you can use the assembler optiboot version. 
@@ -13,7 +23,7 @@ Some packages must be installed before you can use the assembler optiboot versio
 
 Probably some of these packages are already installed by your distribution or if you have previous 
 installed the arduino package.
-Linux systems with apt package manager can install all with one command line:
+Linux systems with apt package manager can install all tools with one command line:
 
 sudo apt install avrdude avr-libc binutils-avr gcc-avr make bash bash-completion grep bc
 
