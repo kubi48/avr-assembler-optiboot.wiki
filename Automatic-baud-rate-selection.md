@@ -9,12 +9,12 @@ If the download of a user program fail, you must build a new bootloader with a d
 baud rate and retry the download of the user program.
 Therefore it is a good idea to match the baud rate to a measured baud rate of the first character, 
 that the PC send to the bootloader.
-Fortunately, the first character that the program avrdude sends to the AVR is known, so that the baud rate can also be determined from the times between signal changes.
+Fortunately, the first character that the program avrdude sends to the AVR is known, so that the baud rate can also be determined from the periods between signal changes.
 For the time measurement of bit changes a 16 bit counter of the AVR is used.
 
 #  How many bits of the first character can optiboot use for the baud time measurement?
 
-You can choose between a group of 2, 4 or 9 bits. Usually the selection of a 2 bit measurement give the shortest bootloader.
+You can choose between a group of 2, 4 or 9 bits. Usually you get the shortest bootloader code by selection of a 2 bit measurement.
 The measurement of 9 bits starts with the begin of the start bit and end with the begin of the stop bit.
 When we assume, that the measurement of the baud time has a inaccuracy due to the polling loop, the
 resulting baud time accuracy will be greater with a larger number of bits. Unfortunately the highest
@@ -34,9 +34,9 @@ real resolution is also given by the loop time of the polling loop.
 # extra features of the time measurement
 
 You can select a feature, that the baud time measurement is aborted at the maximum counter value or that the
-time between different Rx bit changes is compared to each other to check the received character.
+period between different Rx bit changes is compared to each other to check the received character.
 But what is to do, when any of this check fails? 
-I see no better way as to try the user program download again, which can **not** be done with the optiboot program.
+I see no better way as to retry the user program download, which can **not** be done with the optiboot program.
 So these options are experimental and it is not recommended to use this options.
 Especially the character check of the received need significant more flash space and
 I did not find any advantage.
@@ -63,6 +63,9 @@ So you can see, that the most interesting numbers are between 10 and 39, because
 the data check and time limit control is not very helpful.
 A last digit of your selection between 0 and 4 selects a time counter with /8 prescaler,
 a last digit of 5 to 9 selects a time counter at full clock speed.
+For the operation with the **hardware UART** there is currently no difference between
+a last digit selection between 0 and 4 or between 5 and 9.
+This means, that a selection of 22 produces the same code as the selection of 24.
 Your selection is recorded in plain text in the log of the optiboot creation.
 
 # Automatic baud selection with software UART
@@ -92,17 +95,29 @@ The following table gives you a summary for the selection with the last digit
 
 The selection with last digit 2 is the best choice with the CLK/8 counter measurement.
 With the full clock counter measurement you should select a 6 as last digit for the BAUD_RATE. 
+
+## Slow calculation note
 With the slow calculation for the pass count of the delay loop (last digit 0 and 5)
 for the serial communication you get a shorter optiboot. 
-But note, that the risk is high, that the calculation is not finished
+But note, that the risk is high, that the calculation for the number of loop passes is not finished
 before the Stop-Bit transmission is done.
-With this modes the transmission of the next Rx byte could have started before the receiver is prepared. 
+With this modes the transmission of the next Rx byte could have started before the receiver is prepared.
+Probably you must modify your avrdude to use 2 stop bits for the TXD data to use this setting.
+You can not solve the calculation time problem with a lower baud rate, because the calculation time grow 
+with the longer baud period!
+
+## Increased number of cycles note
+ 
+The shortest software loop to generate a baud period is 6 clock tics.
+This is different to the operation of the hardware UART, which can use only the /8 prescaler clock.
+To make the software solution more simular to the hardware UART, the program loop can be extended to 8 cycles or 16 cycles.
+That was especially interesting for my research, but you can still use it. 
 
 # Best choice for automatic baud rate
 
 You should select 32 or 36 as a good selection and look, if you can get a optiboot,
 which match to 512 bytes. If there is no way to fit the 512 byte limit,
-you can also try the 22 or 36 selection.
+you can also try the 22 or 26 selection.
 These numbers can be used for the hardware UART and the software UART emulation. 
 
  
