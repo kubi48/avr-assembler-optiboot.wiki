@@ -14,11 +14,11 @@ Here are some of the capabilities of the optiboot program
 * In most cases it fits in 512 bytes of flash memory.
 * The program size is adapted and the necessary fuses are changed automatically. 
 * The start address, which depends on the program size and the AVR model, is calculated automatically and displayed on the screen. 
-* Can emulate the serial interface via software. This means that ATtiny processors without UART are also supported. In addition, the TX and RX pins for SOFT_UART can be freely selected. l serial interfaces available with the respective AVR processor can be freely selected. The first UART is always used as standard. 
+* Can emulate the serial interface via software. This means that ATtiny processors without UART are also supported. In addition, the TX and RX pins for SOFT_UART can be freely selected. You can select all serial interfaces available with the respective AVR processor. The first UART is always used as standard. 
 * With the SOFT_UART solution, serial communication can also be done via just one AVR pin.
-* Can adjust the baud rate automatically. The baud time is measured from the first received data byte. Different methods of baud time measurement can be selected. If the optiboot configured in this way should still fit in 512 byte flash, the LED blink function must be deselected at the program start. 
+* Can adjust the baud rate automatically. The baud time is measured from the first received data byte. Different methods of baud time measurement can be selected. If the optiboot configured in this way should still fit in 512 byte flash, the LED flash function must be deselected at the program start. 
 * Can also be used for AVRs without bootloader support. This VIRTUAL_BOOT_PARTITION capability can of course also be used for AVRs that have bootloader support. The optiboot program becomes larger, but can then start on any flash memory page. 
-* Makes a connected LED flash three times by default (LED_START_FLASHES=3). If serial data arrives, however, the flashing is stopped immediately. 
+* Makes a connected LED flash three times by default (LED_START_FLASHES=3). If serial data arrives, however, the flashing is normaly stopped immediately. 
 * Instead of the LED flashing at start-up, you can also let the LED light up when waiting for serial data (LED_DATA_FLASH=1). Continuous lighting of the LED can also be selected with LED_DATA_FLASH=4. The LED only goes out after the watchdog reset.
 * The length of the generated program only depends on the selected AVR processor and the selected options. The version of the avr-gcc compiler does not matter if the assembler sources are used. This makes a subsequent check (verification) of the installed bootloader easier, even with a different PC. 
 * Supports the adjustment of the oscillator frequency for the AVR internal RC oscillator. This enables the use of a bootloader with a fixed baud rate even in problem cases. 
