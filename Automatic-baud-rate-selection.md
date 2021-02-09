@@ -97,8 +97,12 @@ The selection with last digit 2 is the best choice with the CLK/8 counter measur
 With the full clock counter measurement you should select a 6 as last digit for the BAUD_RATE. 
 
 ## Slow calculation note
-With the slow calculation for the pass count of the delay loop (last digit 0 and 5)
-for the serial communication you get a shorter optiboot. 
+
+For loops with a cycle time of 6 or 10 tics, no shift command can be used to calculate the number of cycles.
+So we must use a divide operation instead. 
+Because this type of command is missing in AVRs, a subtraction loop must be used here. 
+With the slow version for this delay loop pass count calculation (last digit 0 and 5)
+for the serial communication you get a shorter optiboot as with a accelerated version.
 But note, that the risk is high, that the calculation for the number of loop passes is not finished
 before the Stop-Bit transmission is done.
 With this modes the transmission of the next Rx byte could have started before the receiver is prepared.
@@ -111,6 +115,7 @@ with the longer baud period!
 The shortest software loop to generate a baud period is 6 clock tics.
 This is different to the operation of the hardware UART, which can use only the /8 prescaler clock.
 To make the software solution more simular to the hardware UART, the program loop can be extended to 8 cycles or 16 cycles.
+With this setting allways the shift operation can be used for calculating the loop pass count.
 That was especially interesting for my research, but you can still use it. 
 
 # Best choice for automatic baud rate
